@@ -5,6 +5,8 @@ const timeEl = document.querySelector("#time");
 const board = document.querySelector("#board");
 let time = 0;
 let score = 0;
+let timerId = null;
+let finished = false;
 
 startBtn.addEventListener("click", (e) => {
   e.preventDefault();
@@ -20,7 +22,7 @@ timeList.addEventListener("click", (e) => {
 });
 
 board.addEventListener("click", (e) => {
-  if (e.target.classList.contains("circle")) {
+  if (!finished && e.target.classList.contains("circle")) {
     score++;
     e.target.remove();
     createRandomCircle();
@@ -28,7 +30,7 @@ board.addEventListener("click", (e) => {
 });
 
 function startGame() {
-  setInterval(decreaseTime, 1000);
+  timerId = setInterval(decreaseTime, 1000);
   createRandomCircle();
   setTime(time);
 }
@@ -50,6 +52,8 @@ function setTime(value) {
 }
 
 function finishGame() {
+  finished = true;
+  clearInterval(timerId);
   timeEl.parentNode.classList.add("hide");
   board.innerHTML = `<h1>Score:<span class='primary'> ${score}</span></h1>`;
 }
