@@ -1,12 +1,10 @@
-@import url("https://fonts.googleapis.com/css?family=Khula&display=swap");
-
 * {
   box-sizing: border-box;
 }
 
 body {
   color: #fff;
-  font-family: "Khula", sans-serif;
+  font-family: Khula, "Helvetica Neue", Arial, sans-serif;
   height: 100vh;
   overflow: hidden;
   margin: 0;
@@ -28,7 +26,7 @@ a:hover {
 
 h1 {
   line-height: 1.4;
-  font-size: 4rem;
+  font-size: clamp(2.25rem, 11vw, 4rem);
 }
 
 .screen {
@@ -86,8 +84,8 @@ h1 {
   justify-content: center;
   align-items: center;
   position: relative;
-  width: 500px;
-  height: 500px;
+  width: min(500px, 90vw);
+  height: min(500px, 90vw);
   background: linear-gradient(118.38deg, #29323c -4.6%, #485563 200.44%);
   box-shadow: -8px -8px 20px #2a333d, 10px 7px 20px #475462;
   border-radius: 30px;
